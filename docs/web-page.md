@@ -9,7 +9,8 @@ It is off until `TSUGI_WEB_PORT` is set, and only `tsugi start` opens it.
 - The queue of each repository, in order, with the priority, the age and what is happening to the first one
 - The pull requests that failed, at the end of the queue
 - The last pass of each repository, with how long it took and the error if there was one, and how long GitHub asked to wait
-- How long it has been running, the poll time, the memory and if it is a dry run
+- How long it has been running and the poll time
+- A warning when it is a dry run or when the page lost the connection
 - The last 500 lines of the logs, live, with a filter by level and by text
 
 The data stays in memory. When Tsugi restarts the page starts empty and fills with the next pass. Nothing is lost, because the state of the queue is in GitHub.

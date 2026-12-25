@@ -9,7 +9,6 @@ function setup(password?: string) {
   const status = createStatus({
     now: () => 5000,
     startedAt: 1000,
-    memory: () => 1_048_576,
     info: INFO,
   })
   const server = createWebServer({ status, password })

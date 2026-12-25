@@ -20,6 +20,7 @@ export default tseslint.config(
         window: 'readonly',
         localStorage: 'readonly',
         EventSource: 'readonly',
+        ResizeObserver: 'readonly',
         setInterval: 'readonly',
       },
     },
