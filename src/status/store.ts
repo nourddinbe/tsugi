@@ -3,7 +3,6 @@ import type { TickOutcome, TickReport } from '../runner/tick.js'
 import { describeDecision } from '../core/describe.js'
 
 const LEVELS = ['debug', 'info', 'warn', 'error'] as const
-const MEGABYTE = 1024 * 1024
 
 export type LogLevelName = (typeof LEVELS)[number]
 
@@ -33,7 +32,6 @@ export interface Snapshot {
   dryRun: boolean
   pollSeconds: number
   version: string
-  memoryMb: number
   repos: RepoSnapshot[]
 }
 
@@ -42,7 +40,6 @@ export type StatusEvent = { type: 'status'; snapshot: Snapshot } | { type: 'log'
 interface StatusOptions {
   now: () => number
   startedAt: number
-  memory: () => number
   info: { dryRun: boolean; pollSeconds: number; version: string; repos: string[] }
   logLimit?: number
 }
@@ -79,7 +76,6 @@ export function createStatus(options: StatusOptions): Status {
       dryRun: options.info.dryRun,
       pollSeconds: options.info.pollSeconds,
       version: options.info.version,
-      memoryMb: Math.round(options.memory() / MEGABYTE),
       repos: [...repos.values()],
     }
   }
