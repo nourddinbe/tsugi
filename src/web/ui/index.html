@@ -20,33 +20,35 @@
         <button class="icon-btn" id="theme" type="button" aria-label="Switch theme"></button>
       </header>
       <p class="summary" id="summary"></p>
-      <main id="repos"></main>
-      <section class="logs" aria-labelledby="logs-title">
-        <div class="logs-head">
-          <h2 id="logs-title">Logs</h2>
-          <div class="seg" id="levels" role="group" aria-label="Minimum level">
-            <button type="button" class="l-debug" data-level="debug" aria-pressed="false">
-              debug<b>0</b>
-            </button>
-            <button type="button" class="l-info" data-level="info" aria-pressed="true">
-              info<b>0</b>
-            </button>
-            <button type="button" class="l-warn" data-level="warn" aria-pressed="false">
-              warn<b>0</b>
-            </button>
-            <button type="button" class="l-error" data-level="error" aria-pressed="false">
-              error<b>0</b>
-            </button>
+      <div class="board">
+        <main id="repos"></main>
+        <section class="logs" aria-labelledby="logs-title">
+          <div class="logs-head">
+            <h2 id="logs-title">Logs</h2>
+            <div class="seg" id="levels" role="group" aria-label="Minimum level">
+              <button type="button" class="l-debug" data-level="debug" aria-pressed="false">
+                debug<b>0</b>
+              </button>
+              <button type="button" class="l-info" data-level="info" aria-pressed="true">
+                info<b>0</b>
+              </button>
+              <button type="button" class="l-warn" data-level="warn" aria-pressed="false">
+                warn<b>0</b>
+              </button>
+              <button type="button" class="l-error" data-level="error" aria-pressed="false">
+                error<b>0</b>
+              </button>
+            </div>
+            <label class="vh" for="find">Filter the logs</label>
+            <input id="find" type="search" placeholder="Filter logs" autocomplete="off" />
+            <button class="follow" id="follow" type="button" aria-pressed="true">Follow</button>
           </div>
-          <label class="vh" for="find">Filter the logs</label>
-          <input id="find" type="search" placeholder="Filter logs" autocomplete="off" />
-          <button class="follow" id="follow" type="button" aria-pressed="true">Follow</button>
-        </div>
-        <div class="jump">
-          <div id="logs" role="log" aria-label="Logs" aria-live="off" tabindex="0"></div>
-          <button id="jumpbtn" type="button">Jump to latest</button>
-        </div>
-      </section>
+          <div class="jump">
+            <div id="logs" role="log" aria-label="Logs" aria-live="off" tabindex="0"></div>
+            <button id="jumpbtn" type="button">Jump to latest</button>
+          </div>
+        </section>
+      </div>
       <footer>
         The next one, always. <span lang="ja">継ぎ</span> tsugi, to join.
         <span id="version"></span>

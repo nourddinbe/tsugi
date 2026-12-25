@@ -1,5 +1,5 @@
 var LEVELS = ['debug', 'info', 'warn', 'error']
-var state = { logs: [], snapshot: null, level: 'info', follow: true }
+var state = { logs: [], snapshot: null, level: 'info', follow: true, offline: false }
 var NS = 'http://www.w3.org/2000/svg'
 var ICONS = {
   x: 'M6 6l12 12M18 6L6 18',
@@ -69,16 +69,11 @@ function priorityName(p) {
 function chips(s) {
   var box = document.getElementById('info')
   box.replaceChildren()
-  var link = state.link || 'connecting'
-  var lc = el('span', null, 'chip ' + (link === 'connected' ? 'ok' : 'warn'))
-  lc.appendChild(el('i'))
-  lc.appendChild(document.createTextNode(link))
-  box.appendChild(lc)
+  if (state.offline) box.appendChild(chip('reconnecting', 'warn'))
   if (!s) return
-  box.appendChild(s.dryRun ? chip('dry run, it only reads', 'warn') : chip('live', 'ok'))
+  if (s.dryRun) box.appendChild(chip('dry run, it only reads', 'warn'))
   box.appendChild(chip('up ' + uptime(Date.now() - s.startedAt)))
   box.appendChild(chip('every ' + s.pollSeconds + 's'))
-  box.appendChild(chip(s.memoryMb + ' MB'))
   document.getElementById('version').textContent = 'v' + s.version
 }
 function chip(text, cls) {
@@ -373,16 +368,19 @@ document.getElementById('logs').addEventListener('scroll', function () {
     followUi()
   }
 })
+new ResizeObserver(function () {
+  if (state.follow) toBottom()
+}).observe(document.getElementById('logs'))
 followUi()
 
 function connect() {
   var es = new EventSource('/api/events')
   es.onopen = function () {
-    state.link = 'connected'
+    state.offline = false
     chips(state.snapshot)
   }
   es.onerror = function () {
-    state.link = 'reconnecting'
+    state.offline = true
     chips(state.snapshot)
   }
   es.onmessage = function (m) {

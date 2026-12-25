@@ -96,7 +96,6 @@ function observe(config: Config, output: Output) {
   const status = createStatus({
     now: Date.now,
     startedAt: Date.now(),
-    memory: () => process.memoryUsage().rss,
     info: {
       dryRun: config.dryRun,
       pollSeconds: config.pollSeconds,

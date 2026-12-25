@@ -70,9 +70,12 @@ input {
 }
 
 .shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
   max-width: 1040px;
   margin: 0 auto;
-  padding: 20px 16px 40px;
+  padding: 20px 16px 16px;
 }
 
 .top {
@@ -140,18 +143,6 @@ h1 {
   white-space: nowrap;
 }
 
-.chip i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-  display: inline-block;
-}
-
-.chip.ok {
-  color: var(--ok);
-}
-
 .chip.warn {
   color: var(--warn);
 }
@@ -183,6 +174,15 @@ h1 {
 .icon-btn svg {
   width: 18px;
   height: 18px;
+}
+
+.board {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
 }
 
 .summary {
@@ -425,6 +425,9 @@ ol {
 }
 
 .logs {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -550,11 +553,11 @@ ol {
 }
 
 #logs {
+  position: absolute;
+  inset: 0;
   background: var(--sunk);
   border-top: 1px solid var(--line);
   font: 12.5px/1.65 var(--mono);
-  height: min(46vh, 440px);
-  min-height: 220px;
   overflow: auto;
   padding: 6px 0;
 }
@@ -658,6 +661,8 @@ ol {
 
 .jump {
   position: relative;
+  flex: 1 0 auto;
+  min-height: 320px;
 }
 
 .jump button {
@@ -687,10 +692,31 @@ ol {
 }
 
 footer {
-  margin-top: 22px;
+  margin-top: 16px;
   color: var(--dim);
   font-size: 12.5px;
   text-align: center;
+}
+
+@media (min-width: 1200px) and (min-height: 500px) {
+  .shell {
+    max-width: 1640px;
+  }
+  .board {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 16px;
+    overflow: hidden;
+  }
+  #repos {
+    overflow: auto;
+  }
+  .repo:last-child {
+    margin-bottom: 0;
+  }
+  .jump {
+    min-height: 0;
+  }
 }
 
 @media (max-width: 640px) {
